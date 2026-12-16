@@ -482,7 +482,7 @@ The macros only create a `<lia-abcjs>` web component, which is defined in
 `>`, `&`, quotes and backticks reach abcjs unchanged.
 
 ``` html
-script:   https://cdn.jsdelivr.net/gh/liatemplates/abcjs@0.1.0/dist/index.js
+script:   ./dist/index.js
 
 @ABCJS.render: @ABCJS.renderWith( ,```@0```)
 
