@@ -1,13 +1,12 @@
 {
   "name": "lia-abcjs",
-  "version": "1.0.0",
-  "description": "Web component for abcjs",
+  "version": "0.1.0",
+  "description": "LiaScript template and web component <lia-abcjs> for ABC music notation",
   "main": "dist/index.js",
   "scripts": {
-    "inject-polyfill": "(echo \"if (typeof globalThis === 'undefined') { (function () { if (typeof self !== 'undefined') { self.globalThis = self; } else if (typeof window !== 'undefined') { window.globalThis = window; } else if (typeof global !== 'undefined') { global.globalThis = global; } else { this.globalThis = this; } })(); }\" && cat dist/index.js) > dist/index.tmp && mv dist/index.tmp dist/index.js",
-    "build": "npx parcel build src/index.ts && npm run inject-polyfill",
-    "watch": "npx parcel serve src/index.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "check": "es-check es6 dist/index.js && node -e \"const s=require('fs').readFileSync('dist/index.js','utf8'),m=s.match(/\\\\b(const|let)\\\\s+[\\\\w$\\\\[{]/g);if(m){console.error('let/const left:',m.length);process.exit(1)}console.log('no let/const')\""
   },
   "keywords": [
     "LiaScript",
@@ -17,16 +16,12 @@
     "web-component"
   ],
   "author": "André Dietrich",
-  "license": "ISC",
+  "license": "CC0-1.0",
   "devDependencies": {
-    "@parcel/transformer-js": "^2.12.0",
-    "@webcomponents/webcomponentsjs": "^2.8.0",
-    "abcjs": "^6.3.0",
-    "caniuse-lite": "^1.0.30001623",
-    "parcel": "^2.12.0"
-  },
-  "browserlist": [
-    "95%",
-    "Firefox >= 48"
-  ]
+    "@swc/core": "^1.16.31",
+    "@webcomponents/webcomponentsjs": "^2.8.1",
+    "abcjs": "^6.7.3",
+    "es-check": "^9.9.2",
+    "esbuild": "^0.28.2"
+  }
 }
